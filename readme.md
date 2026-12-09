@@ -19,7 +19,7 @@ hooks, and a kernel built from source and mounted over the emulator's prebuilt o
 
 ## Build host
 
-Lineage 24 wants ~300 GB disk, 32+ GB free RAM (soong analysis alone peaks near 24 GB), `/dev/kvm`
+Lineage 24 wants ~300 GB disk, 40+ GB free RAM (soong analysis alone passes 28 GB), `/dev/kvm`
 for the boot test, and a GitLab shell runner in the `docker` and `kvm` groups. `rom.pause` lists
 containers to stop while the ROM builds.
 
