@@ -74,3 +74,14 @@ class TestBuildRom:
         cmd = builder_command(config)
         # assert
         assert f"{out}:{prebuilt}:ro" in cmd
+
+    def test_the_builder_may_spill_to_swap(self, tmp_path: Path) -> None:
+        """RAM is capped at memory; RAM plus swap at memory_swap."""
+        # arrange
+        config = load_config()
+        config.rom.dir = tmp_path
+        config.rom.memory_swap = "72g"
+        # act
+        cmd = builder_command(config)
+        # assert
+        assert cmd[cmd.index("--memory-swap") + 1] == "72g"

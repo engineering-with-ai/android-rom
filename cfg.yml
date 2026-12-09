@@ -9,8 +9,10 @@ local: &default
     target: sdk_phone_x86_64        # the emulator image; flashable devices come later
     variant: eng
     with_gms: false                 # microG off: the smallest build first
-    # Reason: Lineage 24's soong analysis alone passes 28 GB; the cap keeps a build from starving the host
+    # Reason: Lineage 24's soong analysis passes 41.6 GB; RAM is capped so a build can't starve the
+    # host, and the rest spills to swap (needs host swap; without it, memory_swap has no effect)
     memory: 40g
+    memory_swap: 72g
     jobs: 12
     pause: []                       # containers stopped while the ROM builds, started after
   kernel:

@@ -29,6 +29,7 @@ class RomConfig(BaseModel):
     variant: str
     with_gms: bool
     memory: str
+    memory_swap: str
     jobs: int
     pause: list[str]
 

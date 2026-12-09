@@ -54,7 +54,7 @@ def builder_command(config: Config) -> list[str]:
         "HOST_UID": str(os.getuid()),
     }
     cmd = ["docker", "run", "--rm", "--name", BUILDER_NAME]
-    cmd += ["--memory", rom.memory, "--memory-swap", rom.memory]
+    cmd += ["--memory", rom.memory, "--memory-swap", rom.memory_swap]
     for host, container in mounts.items():
         cmd += ["-v", f"{host}:{container}"]
     for key, value in env.items():
