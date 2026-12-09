@@ -18,7 +18,7 @@ local: &default
     manifest_branch: common-android16-6.12
     kernel_use: "6.12"              # goldfish's TARGET_KERNEL_USE; picks the prebuilts dir we replace
   emulator:
-    boot_timeout_s: 600
+    boot_timeout_s: 900             # a first boot (no snapshot) takes ~7 min on the build host
 beta:                               # CI on the build host
   <<: *default
   rom:

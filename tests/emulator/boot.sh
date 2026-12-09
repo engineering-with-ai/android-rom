@@ -10,4 +10,7 @@ tag=$(sed -n 's/^SystemImage.TagId=//p' "$props")
 dir=/sdk/system-images/android-$api/$tag
 mkdir -p "$dir" && mv "/tmp/img/$abi" "$dir/"
 echo no | avdmanager create avd -n boot -k "system-images;android-$api;$tag;$abi" --force
-exec emulator -avd boot -no-window -no-audio -no-snapshot -no-boot-anim -gpu swiftshader_indirect "$@"
+# Reason: the modem simulator dials ::1, which a container without IPv6 can't resolve; it isn't
+# needed to boot, and with it on the image never finished booting in our runs
+exec emulator -avd boot -no-window -no-audio -no-snapshot -no-boot-anim -gpu swiftshader_indirect \
+  -feature -ModemSimulator "$@"
