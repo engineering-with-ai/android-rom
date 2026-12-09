@@ -1,5 +1,5 @@
 #!/bin/bash
-# Kernel recipe, run as root in a plain Debian container with /src (kernel source),
+# Kernel recipe, run as root in a plain Ubuntu container with /src (kernel source),
 # /out (result) and /recipe (this dir). Builds the emulator kernel from source and lays
 # out /out like prebuilts/qemu-kernel/x86_64/$KERNEL_USE, which the ROM build mounts over.
 set -euxo pipefail
